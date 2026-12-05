@@ -1,0 +1,16 @@
+---
+import Flow from '../Flow.astro';
+---
+<figure class="figure">
+  <div class="diagram">
+    <Flow
+      stages={[
+        { title: 'Kernels', items: ['51 CUDA kernels', '1,488 configurations', 'RTX 2080 Ti'] },
+        { title: 'Measure', items: ['CUDA event timing', 'Nsight Compute counters'] },
+        { title: 'Predict', items: ['LLM direct (Gemini, Gemma)', 'LLM counts + calibrated roofline', 'roofline and XGBoost baselines'] },
+        { title: 'Evaluate', items: ['grouped 5-fold CV', 'bootstrap intervals, Holm-corrected tests'] },
+      ]}
+    />
+  </div>
+  <figcaption class="note">From measured kernels to tested predictors. The hybrid lets the LLM count work and traffic, and a calibrated roofline turn the counts into time.</figcaption>
+</figure>

@@ -1,0 +1,16 @@
+---
+import Flow from '../Flow.astro';
+---
+<figure class="figure">
+  <div class="diagram">
+    <Flow
+      stages={[
+        { title: 'Model', items: ['Qwen3-8B', 'served on the same Trainium2 chip'] },
+        { title: 'Agent loop', items: ['propose an NKI kernel', 'feedback rules A–D for repeated mistakes'] },
+        { title: 'Referee', items: ['simulator and on-chip correctness', 'hostile inputs, held-out shapes', 'interleaved A/B timing'] },
+        { title: 'Verdict', items: ['faster only if every check passes', '1.517× verified kernel'] },
+      ]}
+    />
+  </div>
+  <figcaption class="note">The loop: every attempt is judged by the referee, and the verdict and feedback go into the next prompt.</figcaption>
+</figure>

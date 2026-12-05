@@ -33,6 +33,6 @@ The ALS benchmark used scaled copies of the **Amazon Reviews dataset**. On a 16-
 
 ## Connections
 
-- My [recommendation project](/projects/recommendation-platform) trained Spark MLlib ALS on 75M+ Amazon reviews, the same algorithm and the same kind of data this paper benchmarks.
+- My [recommendation project](/projects/recommendation-platform) trained Spark MLlib ALS on 1.87M Amazon reviews, the same algorithm and the same kind of data this paper benchmarks.
 - Pipelines depend on [Spark SQL's](/notes/spark-sql) DataFrames and user-defined types: an ML vector is stored as a UDT built from primitive fields.
 - MLlib's speedups over Mahout are the [RDD](/notes/spark-rdd) argument applied to ML: keep data in memory across iterations.

@@ -11,7 +11,7 @@ results:
   - Real-time detection at the file-system I/O layer, inside the kernel
   - Malicious write requests blocked before they reached the file system
   - Deployed through custom INF manifests (load-order group, altitude, instance flags)
-order: 5
+order: 9
 links: []
 ---
 

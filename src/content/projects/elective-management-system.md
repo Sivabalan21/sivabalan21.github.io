@@ -12,7 +12,7 @@ results:
   - Top 3 Project Award at Amrita School of Engineering
   - Developed 5 key features and led backend development
   - Deployed on GCP with CI/CD through Jenkins and GitLab
-order: 6
+order: 10
 links: []
 ---
 

@@ -13,7 +13,7 @@ results:
   - 8 kernels benchmarked, one hardware feature changed at a time
   - 2× inference throughput with FP8
   - 2.6× lower numerical error with block quantization
-order: 3
+order: 5
 links: []
 # TODO: add GitHub and report links
 ---

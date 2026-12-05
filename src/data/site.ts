@@ -151,7 +151,10 @@ export const education = {
     gpa: '3.67',
     highlights: [
       { text: 'FlashAttention-3 kernels on H100 and an LLM built from scratch', href: '/projects/flashattention-3' },
-      { text: 'Distributed recommendation platform on Spark, Kafka, and Ray', href: '/projects/recommendation-platform' },
+      { text: 'Distributed recommendation platform on Spark and Ray Serve', href: '/projects/recommendation-platform' },
+      { text: 'Predicting CUDA kernel runtime with LLMs: 51 kernels, 1,488 configurations', href: '/projects/cuda-llm-perf' },
+      { text: 'Low-latency market maker taken from C++ to FPGA hardware', href: '/projects/low-latency-market-maker' },
+      { text: 'CHIPBOOST at Hack the Chip (NYU × Annapurna Labs): an LLM agent that speeds up its own Trainium kernel', href: '/projects/chipboost' },
       { text: 'Finalist at the Columbia AI for Good Hackathon with HealthcareAI', href: '/projects/healthcareai' },
       { text: 'Represented NYU at the ICPC Greater New York Regional', href: '/achievements' },
     ],
@@ -168,7 +171,7 @@ export const achievements = [
   {
     stage: 'NYU',
     items: [
-      { date: 'Feb 2026', title: 'Finalist, Columbia AI for Good Hackathon', context: 'Finalist among 40 teams with HealthcareAI, an AI-assisted clinical platform covering 13 workflows.', href: '/projects/healthcareai', linkLabel: 'HealthcareAI project' },
+      { date: 'Feb 2026', title: 'Finalist, Columbia AI for Good Hackathon', context: 'Finalist among 40 teams with HealthcareAI, an AI clinical platform with 12 AI features.', href: '/projects/healthcareai', linkLabel: 'HealthcareAI project' },
       { date: 'Oct 2025', title: 'Represented NYU at the ICPC North America Greater New York Regional', context: 'Competed at Columbia University as NYU Team 3, with teammates Nilarnab and Mayank.' },
     ],
   },

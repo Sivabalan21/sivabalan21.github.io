@@ -5,10 +5,10 @@ import Flow from '../Flow.astro';
   <div class="diagram">
     <Flow
       stages={[
-        { title: 'Clinical workflows', items: ['React', '13 workflows', 'imaging, voice-to-SOAP, lab extraction'] },
-        { title: 'Application backend', items: ['Node.js', 'RBAC access control', 'notifications', 'PostgreSQL, Redis'] },
-        { title: 'AI orchestration layer', items: ['one interface for every model call', 'routes to a provider'] },
-        { title: 'Model providers', items: ['Groq (hosted)', 'MedGemma via Ollama (local)'] },
+        { title: 'Clinical app', items: ['React', '12 AI features', 'voice-to-SOAP, ICD-10, imaging, lab extraction'] },
+        { title: '5 microservices', items: ['Node.js + Python', '140+ REST endpoints', 'RBAC, encryption, audit logs', 'PostgreSQL, Redis'] },
+        { title: 'AI routing layer', items: ['one interface for every model call', 'routes to a provider'] },
+        { title: 'Model providers', items: ['Groq, Gemini, Claude (hosted)', 'MedGemma, Ollama (local)'] },
       ]}
     />
   </div>

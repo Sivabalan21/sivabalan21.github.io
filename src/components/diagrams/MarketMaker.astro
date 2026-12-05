@@ -1,0 +1,15 @@
+---
+import Flow from '../Flow.astro';
+---
+<figure class="figure">
+  <div class="diagram">
+    <Flow
+      stages={[
+        { title: '1. CPU', items: ['C++ market maker', 'tick-to-trade 1,600 → 100 ns'] },
+        { title: '2. SystemVerilog', items: ['hand-written FPGA pipeline', '18.7 → 36.9 MHz'] },
+        { title: '3. High-level synthesis', items: ['C++ compiled to Verilog (Bambu)', '313 → 32 DSPs', '45.2 → 5.91 µs'] },
+      ]}
+    />
+  </div>
+  <figcaption class="note">The same market maker on three platforms, each change measured and verified against the reference orders.</figcaption>
+</figure>

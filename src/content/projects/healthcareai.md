@@ -3,38 +3,39 @@ title: HealthcareAI
 short: HealthcareAI
 kind: "Applied AI · Full-stack product"
 highlight: "Finalist among 40 teams at Columbia’s AI for Good Hackathon"
-summary: An AI-assisted clinical platform covering 13 workflows, with a provider layer that can run on Groq, MedGemma, or local Ollama models.
+summary: An AI clinical platform with 12 AI features across 5 microservices, where one routing layer runs every model call on Groq, Gemini, Claude, MedGemma or local Ollama models.
 context: Columbia AI for Good Hackathon, finalist among 40 teams
 start: "2026-02"
 end: "2026-02"
 period: Feb 2026
-stack: [Node.js, React, PostgreSQL, Redis, Groq, MedGemma, Ollama, RAG]
+stack: [React, Node.js, Express, Python, FastAPI, PostgreSQL, pgvector, Redis, Groq, Gemini, Claude, MedGemma, Ollama, RAG]
 results:
   - Finalist among 40 teams at Columbia's AI for Good Hackathon
-  - 13 clinical workflows, including medical imaging, voice-to-SOAP notes, and lab extraction
-  - Same features run against cloud or fully local models
+  - 12 AI features, from voice-to-SOAP notes and ICD-10 coding to medical image analysis
+  - React app over 5 microservices with 140+ REST endpoints
+  - 5 LLM providers behind one routing layer, with a fully offline mode on local models
 order: 1
-links: []
-# TODO: add { label: "GitHub", href: "..." } and { label: "Demo", href: "..." }
+links:
+  - { label: "GitHub", href: "https://github.com/Sivabalan21/HealthCare-AI" }
+  - { label: "Demo", href: "https://drive.google.com/file/d/1OiIDwSPLL_ERhFLOwCrS6dDnd58co5BT/view?usp=sharing" }
 ---
 
 ## Problem
 
-Clinics deal with a lot of manual documentation: notes from patient visits, values copied out of lab reports, and images that need a first read. AI can help with each of these, but patient data makes it hard to just send everything to a cloud API, and running large models on cloud GPUs gets expensive fast.
+Clinics deal with a lot of manual documentation: notes from patient visits, values copied out of lab reports, diagnosis codes, and images that need a first read. AI can help with each of these, but patient data makes it hard to just send everything to a cloud API, and running large models on cloud GPUs gets expensive fast.
 
 ## What I built
 
-A SaaS platform with 13 clinical workflows. The AI-backed ones are:
+A React app over **5 microservices** (auth, healthcare, approvals, notifications, AI) with **140+ REST endpoints**. It has **12 AI features** across the clinical workflow:
 
-- **Medical imaging assistance**
-- **Voice-to-SOAP**, which turns a recorded visit into a structured SOAP note
-- **Lab extraction**, which pulls values out of lab reports into structured data
+- **Documentation:** voice-to-note transcription, SOAP note generation, and ICD-10 code suggestions with confidence scores
+- **Patient overview:** a pre-visit summary, patient risk scoring (0–100, with rule-based fallback), and no-show prediction
+- **Documents and images:** lab report and radiology report extraction, and medical image analysis (X-ray, CT, MRI, ultrasound, mammography) that flags suspicious findings
+- **Guidelines:** question answering over uploaded clinical guidelines with citations (RAG on PostgreSQL + pgvector)
+- **Alerts:** urgent alerts read aloud, with patient identifiers redacted first
 
-All model calls go through one orchestration layer instead of being wired into each feature. A workflow asks for a capability, and the layer routes it to Groq for fast hosted inference, or to MedGemma and other models running locally through Ollama. That made it possible to keep features working without paid cloud GPUs and to keep patient data on the machine when needed.
+All AI output is assistive: doctors confirm SOAP notes and ICD codes, and suspicious imaging findings go to a radiologist through an approval workflow.
 
-The platform also uses two shared services: **RBAC access control**, so each role only sees the data and actions it should, and **multi-channel notifications**.
+**One routing layer for every model call.** Features ask for a capability instead of calling a model API directly, and the layer routes it to **Groq, Gemini, Claude, MedGemma or local Ollama models**. One setting switches provider, and an offline mode runs everything on local models, so features keep working without paid cloud GPUs and patient data can stay on the machine.
 
-<!-- TODO: Architecture diagram. Show: React client → Node.js API → orchestration layer → {Groq | Ollama (MedGemma, ...)}, plus PostgreSQL, Redis, RBAC and notification services. Put the image in /public/images/ and reference it here. -->
-
-<!-- TODO: add a "Design decisions" section with 2–3 decisions with the reasoning, e.g. why a provider abstraction instead of calling one API, what Redis is used for, how RAG is used and over what data. -->
-
+**Security and reliability.** JWT authentication with role- and permission-based access control (RBAC), AES-256 encryption of patient health data, audit logs, a Redis-backed notification queue with retries, and approvals for high-risk actions.

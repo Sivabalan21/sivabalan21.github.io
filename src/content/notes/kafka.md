@@ -44,4 +44,4 @@ That leads to the feature traditional queues don't have: a consumer can **rewind
 
 - An append-only log addressed by offset is the same structure as the commit logs in [Bigtable](/notes/bigtable) and [ZooKeeper](/notes/zookeeper), exposed as the product instead of hidden inside it.
 - Replayable sources like Kafka are what make exactly-once state possible in [Flink](/notes/flink): on failure, rewind the source to the offset stored in the snapshot.
-- I've used Kafka for event-driven services at work and to stream orders in my [recommendation project](/projects/recommendation-platform). The at-least-once guarantee is why idempotent consumers matter in practice.
+- I've used Kafka for event-driven services at work. The at-least-once guarantee is why idempotent consumers matter in practice.

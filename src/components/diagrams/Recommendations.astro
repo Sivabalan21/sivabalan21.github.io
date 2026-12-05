@@ -5,10 +5,10 @@ import Flow from '../Flow.astro';
   <div class="diagram">
     <Flow
       stages={[
-        { title: 'Data', items: ['75M+ Amazon reviews', 'live orders via Kafka'] },
-        { title: 'Training', items: ['Spark MLlib ALS', 'tuned with Ray Tune'] },
-        { title: 'Re-ranking', items: ['GraphFrames PageRank'] },
-        { title: 'Serving', items: ['Ray Serve', 'REST API'] },
+        { title: 'Data', items: ['1.87M Amazon reviews', 'cleaned on Dataproc'] },
+        { title: 'Training', items: ['Spark MLlib ALS', '27-config grid search'] },
+        { title: 'Re-ranking', items: ['GraphFrames PageRank', 'co-purchase graph'] },
+        { title: 'Serving', items: ['Ray Serve REST API', '~45 ms per user'] },
       ]}
     />
   </div>

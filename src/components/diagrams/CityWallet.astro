@@ -1,0 +1,16 @@
+---
+import Flow from '../Flow.astro';
+---
+<figure class="figure">
+  <div class="diagram">
+    <Flow
+      stages={[
+        { title: 'App', items: ['React', 'map, offers, QR codes'] },
+        { title: 'API', items: ['16 routes', 'Express or serverless'] },
+        { title: 'Offer agent', items: ['Google Places, Yelp, Tavily', 'Groq Llama 3.3 70B', 'Redis cache per map area'] },
+        { title: 'Services', items: ['Supabase Postgres and Auth', 'Stripe subscriptions'] },
+      ]}
+    />
+  </div>
+  <figcaption class="note">The agent keeps only offers with a real price, discount or promotion, ranked for time, weather and the user's interests.</figcaption>
+</figure>

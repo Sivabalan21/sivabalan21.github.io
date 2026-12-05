@@ -13,7 +13,7 @@ results:
   - ≤1.45 validation cross-entropy on TinyStories with a from-scratch Transformer
   - FlashAttention-2 forward and backward pass in Triton (BF16)
   - ≥30% accuracy on Countdown after SFT and GRPO on Qwen2.5-Math-1.5B
-order: 4
+order: 8
 links: []
 # TODO: add GitHub link if the course allows sharing code
 ---
